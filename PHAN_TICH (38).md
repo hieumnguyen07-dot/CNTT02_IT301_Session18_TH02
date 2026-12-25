@@ -53,7 +53,6 @@ Gọi tắt: Sữa(32k), Gạo(165k), Nước(39k), Dầu(52k), Mì(105k), Bánh
   * Trộn cuối -> \[Sữa(32k), Bánh(39k), Nước(39k), Dầu(52k), Mì(105k), Gạo(165k)\]
 
 ## 4. Ba câu hỏi kiểm tra đệ quy
-
 1. Trường hợp cơ sở là gì và có chạm tới không? len(items) <= 1, trả về list(items). Mỗi lần gọi chia đôi độ dài nên luôn chạm tới 0 hoặc 1.
 2. Bài toán nhỏ hơn có cùng bản chất không? Có, items\[:mid\] và items\[mid:\] là hai danh sách con cùng kiểu (tên, giá).
 3. Kết hợp nghiệm con có ra nghiệm đúng không? Có, vì hai nửa đã được xếp theo (giá, tên) nên phép trộn hai con trỏ với comes_first (ưu tiên <= cho left) bảo toàn cả thứ tự và tính ổn định.
