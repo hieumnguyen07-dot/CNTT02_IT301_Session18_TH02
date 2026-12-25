@@ -3,12 +3,10 @@
 MIN_PRICE = 1000
 MAX_PRICE = 5000000
 
-
 def make_items():
     """Có sẵn. Dữ liệu mẫu: list các cặp (tên sản phẩm, giá khuyến mãi đồng) theo thứ tự ngành hàng gửi lên."""
     return [("Sữa tươi 1L", 32000), ("Gạo ST25 5kg", 165000), ("Nước mắm 500ml", 39000),
             ("Dầu ăn 1L", 52000), ("Mì gói thùng", 105000), ("Bánh quy", 39000)]
-
 
 def check_price(text):
     """Giá là số nguyên từ 1000 đến 5000000; sai thì ValueError."""
@@ -22,11 +20,9 @@ def check_price(text):
         raise ValueError("Giá phải là số nguyên từ 1000 đến 5000000")
     return price
 
-
 def _normalize_name(name):
     """Chuẩn hóa tên để so sánh không phân biệt hoa thường và bỏ khoảng trắng hai đầu."""
     return name.strip().casefold()
-
 
 def find_index(items, name):
     """Vị trí sản phẩm có tên name (không phân biệt hoa thường, bỏ khoảng trắng hai đầu); không có thì -1."""
@@ -35,7 +31,6 @@ def find_index(items, name):
         if _normalize_name(item_name) == target:
             return idx
     return -1
-
 
 def add_item(items, name, price_text):
     """Thêm sản phẩm vào cuối; trả tên đã bỏ khoảng trắng."""
@@ -48,7 +43,6 @@ def add_item(items, name, price_text):
     items.append((cleaned_name, price))
     return cleaned_name
 
-
 def update_price(items, name, price_text):
     """Đổi giá sản phẩm đã có; trả (tên, giá cũ, giá mới)."""
     cleaned_name = name.strip()
@@ -60,7 +54,6 @@ def update_price(items, name, price_text):
     items[idx] = (current_name, new_price)
     return (current_name, old_price, new_price)
 
-
 def comes_first(x, y):
     """True nếu x đứng trước hoặc ngang y: giá nhỏ hơn, cùng giá thì tên nhỏ hơn hoặc bằng."""
     name_x, price_x = x
@@ -68,7 +61,6 @@ def comes_first(x, y):
     if price_x != price_y:
         return price_x < price_y
     return name_x.casefold() <= name_y.casefold()
-
 
 def _merge(left, right):
     """Trộn hai danh sách đã sắp xếp thành một danh sách mới, giữ tính ổn định."""
@@ -92,7 +84,6 @@ def _merge(left, right):
         merged.extend(right[j:])
     return merged
 
-
 def merge_sort_items(items):
     """List MỚI xếp giá tăng dần, cùng giá theo tên; Merge sort tự viết (cắt tại len // 2); không sửa items."""
     n = len(items)
@@ -102,7 +93,6 @@ def merge_sort_items(items):
     left_sorted = merge_sort_items(items[:mid])
     right_sorted = merge_sort_items(items[mid:])
     return _merge(left_sorted, right_sorted)
-
 
 def cheapest(items, k_text):
     """k sản phẩm rẻ nhất (k từ 1 đến số sản phẩm), theo thứ tự tăng dần."""
